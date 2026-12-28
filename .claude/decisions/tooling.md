@@ -77,6 +77,18 @@ address and digest: no version was chosen here. It passes
 `check-lock.sh` (none without a digest, three prereleases, none chosen
 by a range).
 
+**The first update (2026-12-28).** Dependabot ran for the first time on
+the day `main` got its code, and its pull request #2 moved four pins at
+once: the OAuth provider from 1.4.2 to 1.5.0, the MCP server from 2.5.0
+to 2.6.0, `@cloudflare/vitest-plugin` from 1.11.3 to 1.13.1 and wrangler
+from 4.173.1 to 4.176.1. The sibling had taken the same four earlier
+that day (its commit `a911e41`). Compared again entry by entry with
+that commit, the 584 packages locked here are still the sibling's, each
+at the same version, address and digest; the sibling locks eight more,
+its client and the seven that client alone brings. What the records had
+measured on the former pins was read again on the new ones:
+`deployment.md` for wrangler, `tests.md` for the plugin.
+
 **Built without the family's registry.** The machine this was written on
 could not read GitHub Packages. `@olivierzal/configs` 11.0.0 was built
 there from its repository at that tag and installed from the tarball,
@@ -113,12 +125,42 @@ its first run showed what each costs; the owner set them the same day
   `review / Review` failed; with it the review ran, and found nothing.
 - `MY_GITHUB_PERSONAL_TOKEN`, the Dependabot secret
   `.github/dependabot.yml` names: without it, its npm updates cannot
-  resolve the tree (the sibling's record).
+  resolve the tree (the sibling's record). It was seen at work the same
+  day: the log of Dependabot's first npm run shows `@olivierzal/configs`
+  asked of GitHub Packages with a token and answered (15:07 UTC), and
+  that run opened pull request #2.
+
+## The Dependabot lane
+
+**Its first merge waited for nothing (2026-12-28).** The family's lane
+arms auto-merge on every Dependabot pull request that is not a major
+update (`dependabot.yml` at 11.0.0: `gh pr merge --auto --squash`).
+`main` required no check yet, and the merge came at once: opened at
+15:07:30 UTC, pull request #2 was merged twenty seconds later, before
+`zizmor / Zizmor` and every job of `ci` had ended. They all passed, the
+last at 15:08:31. The sibling shows the lane as it is meant: there the
+same update, earlier that day, was merged six seconds after the last of
+its seven required checks ended (its pull request #27). The owner
+applied the sibling's ruleset here ten minutes after the merge
+(`process.md`).
+
+**None of the workflows ran on `main` for that merge.** The lane merges
+with the token GitHub gives the workflow, and a push made with it starts
+no workflow: that is what the nightly run of `ci.yml` is for (the note
+in the stub). The whole suite was run by hand on that head the same day,
+and passed.
+
+**One alert is open.** The same day Dependabot tried a security update
+of `katex` and could not make it. The advisory (GHSA-238p-pmpm-9mq7,
+low) is fixed in 0.18.2, and `micromark-extension-math` 3.1.0, its
+latest release, holds `katex` at 0.16. `@eslint/markdown` brings it,
+under the family's configs: a development dependency, in no deployment.
+The sibling locks the same package under the same constraint. No release
+lifts it yet (2026-12-28): the alert is the owner's to settle.
 
 ## Not verified yet
 
-- `MY_GITHUB_PERSONAL_TOKEN` at work. It is set by the owner's word
-  (2026-12-28): a repository's secrets could not be listed from where
-  this was written, and no Dependabot run has used it yet.
+- The lane waiting for the required checks on this repository. It is
+  seen on the sibling: the next Dependabot pull request shows it here.
 - The SonarCloud project's own settings, its automatic analysis among
   them: they were not read. What is known is above, as GitHub shows it.

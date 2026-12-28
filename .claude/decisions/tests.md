@@ -49,7 +49,10 @@ asserts. That holds because the Worker names `env.GATEWAY` at each call
 and keeps nothing of it. The plugin warns that a VPC Service binding
 always reaches the real service, and names what stops the warning:
 `"remote": true` on the binding, which `wrangler.jsonc` carries
-(`deployment.md`).
+(`deployment.md`). Both ends were tried again the same day on 1.13.1,
+the pin of Dependabot's first update (`tooling.md`): left on, the run
+stops for want of a sign-in before a test starts; off, the binding
+throws the same message.
 
 **Time is run, not waited for.** The reading waits a second before each
 read after its first, three times at most. The Node suite runs those

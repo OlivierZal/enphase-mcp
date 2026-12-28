@@ -35,11 +35,14 @@ built or why (the family's rule, the sibling's record): the reasons are
 from Cloudflare's documentation and from the sibling's, and were never
 run (`deployment.md`).
 
-Its badges are the sibling's two rows. CodeQL's has nothing behind it
-yet: its default setup, read as not configured on 2026-12-28, is the
-owner's to turn on. The SonarCloud project exists since that day
-(`tooling.md`): what its two badges show before a run on `main` has sent
-an analysis was not looked at.
+Its badges are the sibling's two rows. CodeQL's had nothing behind it
+when the README was written: its default setup, read as not configured
+on 2026-12-28, was turned on by the owner later that day, and its first
+two analyses of `main`, of the workflows and of the code, succeeded.
+What they found was not read: a repository's code-scanning alerts could
+not be listed from where this was written. The SonarCloud project
+exists since that day (`tooling.md`): what its two badges show was not
+looked at.
 
 **What is kept out of a public repository.** The connector was built on
 the owner's system, and the repository is public. The records hold what
@@ -55,16 +58,26 @@ Public repository, `OlivierZal/enphase-mcp`, created by its owner on
 (the squash commit IS the title), suites green before push, review
 before merge, docs updated in the same pull request.
 
-The repository's settings are not the siblings' yet. Read on 2026-12-28,
-they were GitHub's defaults: the three ways to merge allowed, no
-auto-merge, the head branch kept on merge, no ruleset. Secret scanning
-and its push protection were on. The siblings' settings (the sibling's
-record lists them: squash alone, the `Protect main` ruleset and its
-seven required checks, CodeQL's default setup, Copilot's review) are the
-owner's to apply. The three secrets `tooling.md` names came first, set
-by the owner that day; read again after them, the settings above had
-not moved. Until they do, nothing but the rule keeps a push from `main`,
-or a merge from being something other than a squash.
+The repository's settings are the siblings' since 2026-12-28. When
+`main` got its code that day they were GitHub's defaults: the three ways
+to merge allowed, no auto-merge, the head branch kept on merge, no
+ruleset. Secret scanning and its push protection were on. The three
+secrets `tooling.md` names came first. Then the Dependabot lane showed
+what the defaults cost, an update merged before its checks had ended
+(`tooling.md`), and the owner applied the sibling's settings ten minutes
+later. Read after that through GitHub's API, beside the sibling's:
+
+- the same eight merge settings: squash alone, titled by the pull
+  request, auto-merge allowed, the head branch deleted on merge;
+- a `Protect main` ruleset, copied from the sibling's by the API rather
+  than written again, and read equal to it rule for rule: `main` can be
+  neither deleted nor force-pushed, the sibling's seven checks are
+  required (its record names them, and why `Test (Node latest)` stays
+  out), Copilot reviews every pull request, and nobody bypasses it;
+- CodeQL's default setup, configured.
+
+Not verified here yet: Copilot's review under that rule, and the lane
+waiting for the required checks (`tooling.md`).
 
 **No version is cut, and `0.1.0` is a constant.** The sibling's reasons
 hold here whole (its record, 2026-12-23): what leaves this repository is
