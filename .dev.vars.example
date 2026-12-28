@@ -1,0 +1,20 @@
+# The connector's secrets, for `npm run dev` on this machine: copy this
+# file to `.dev.vars`, which is never committed, and fill it in. Deployed,
+# the same names are set with `npx wrangler secret put`. These are the
+# names the `dev` environment of `wrangler.jsonc` declares: a name it does
+# not declare is not handed to the local Worker.
+
+# The numeric id of the one GitHub account allowed to sign in.
+ALLOWED_GITHUB_USER_ID=
+
+# The token the gateway asks for: its owner's, from
+# https://entrez.enphaseenergy.com.
+GATEWAY_TOKEN=
+
+# The GitHub OAuth app the sign-in goes through.
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+# Access tokens are bound to this address: on this machine, the one the
+# local server answers on.
+MCP_RESOURCE=http://localhost:8789/mcp
