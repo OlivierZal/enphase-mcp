@@ -13,6 +13,15 @@ read on that day, and the pinned wrangler (4.173.1) read or run on a
 development machine. The first deployment is where each entry is
 verified: the last section says what it has to settle.
 
+**Read again on wrangler 4.176.1 (2026-12-28).** Dependabot moved the
+pin the day the connector landed (`tooling.md`). What the entries below
+read in 4.173.1 was read again in 4.176.1, and none of it had moved:
+the flags of `vpc service create` and `update` that the README writes,
+`secret put` and its `--env`, the three keys of the binding in the
+configuration's schema, `connectivity:admin` among the scopes
+`wrangler login` asks for by default, and an update sent as the whole
+configuration, built from the command's flags alone.
+
 ## The way to the gateway
 
 **A tunnel and a service.** The gateway answers on the home network
@@ -116,8 +125,9 @@ plan (the sibling's record), which is why the README asks for it.
 Whether a call would hold in the ten milliseconds the free plan allows
 is not measured.
 
-**The bundle** is 1.5 MiB, 280 KiB compressed
-(`npm run deploy -- --dry-run`, 2026-12-28).
+**The bundle** is 1.5 MiB, 286 KiB compressed
+(`npm run deploy -- --dry-run`, 2026-12-28, on the pins of Dependabot's
+first update; 280 KiB on the former ones).
 
 ## Not verified yet
 
