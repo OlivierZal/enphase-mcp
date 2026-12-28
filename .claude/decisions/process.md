@@ -73,11 +73,21 @@ later. Read after that through GitHub's API, beside the sibling's:
   than written again, and read equal to it rule for rule: `main` can be
   neither deleted nor force-pushed, the sibling's seven checks are
   required (its record names them, and why `Test (Node latest)` stays
-  out), Copilot reviews every pull request, and nobody bypasses it;
+  out), Copilot's review is asked for on every pull request, and nobody
+  bypasses it;
 - CodeQL's default setup, configured.
 
-Not verified here yet: Copilot's review under that rule, and the lane
-waiting for the required checks (`tooling.md`).
+The pull request that wrote this entry, the third, was the first under
+the ruleset. Its seven required checks ran and passed. CodeQL's own
+check stood beside them for the first time, and found no new alert.
+Copilot's review did not come: five minutes after the pull request
+opened, nobody had been asked for a review and none was made. The
+sibling shows the same under the same rule, unchanged there since
+2026-12-21: none on its seven authored pull requests since 2026-12-23.
+What the rule lacks to yield a review was not looked for.
+
+Not verified here yet: the lane waiting for the required checks
+(`tooling.md`).
 
 **No version is cut, and `0.1.0` is a constant.** The sibling's reasons
 hold here whole (its record, 2026-12-23): what leaves this repository is
