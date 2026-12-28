@@ -1,0 +1,98 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "enphase-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  // `nodejs_compat`: the GitHub sign-in and the reading of the gateway
+  // token's expiry use `node:buffer`. `global_fetch_strictly_public`: the
+  // OAuth provider needs it to fetch a client's identity document (CIMD),
+  // the client registration Claude prefers.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // One address, the one `MCP_RESOURCE` names. Left unstated, wrangler
+  // turns on a preview address for every version uploaded, each running
+  // with the same secrets: a version replaced since, a defect included,
+  // would stay reachable at its own address.
+  "workers_dev": true,
+  "preview_urls": false,
+  // What a fault that runs away may cost at each call, where the runtime
+  // allows thirty seconds of CPU. The figure is the sibling connector's
+  // (melcloud-mcp), not a measure of this one. A limit needs the Workers
+  // Paid plan.
+  "limits": { "cpu_ms": 2000 },
+  // No id: `wrangler deploy` creates the store at the first deploy and
+  // finds it again at the next ones.
+  "kv_namespaces": [
+    // The OAuth provider's own store: the binding name is the library's.
+    { "binding": "OAUTH_KV" },
+  ],
+  // The gateway, reached inside the home network through a Cloudflare
+  // Tunnel: the VPC Service the deployer creates for it. Its id is the one
+  // value of this file a deployment sets, here and in `env.dev`: Cloudflare
+  // takes a service by its id alone. It is no secret: it opens nothing
+  // outside the account it belongs to. The zeros shipped here name no
+  // service. `remote` says what is true of this binding anywhere: it has
+  // no local stand-in, and a Worker run on a machine reaches the real
+  // service.
+  "vpc_services": [
+    {
+      "binding": "GATEWAY",
+      "service_id": "00000000-0000-0000-0000-000000000000",
+      "remote": true,
+    },
+  ],
+  // Everything else a deployment sets is a secret, the two values that are
+  // not confidential included. A deploy is refused while one of these is
+  // missing.
+  "secrets": {
+    "required": [
+      // The numeric id of the one GitHub account allowed to sign in
+      // (`gh api user --jq .id`): an id survives a rename, a login does
+      // not. Empty, nobody is let in.
+      "ALLOWED_GITHUB_USER_ID",
+      // The token the gateway asks of whoever reads it: its owner's,
+      // issued by Enphase for one year.
+      "GATEWAY_TOKEN",
+      "GITHUB_CLIENT_ID",
+      "GITHUB_CLIENT_SECRET",
+      // The connector's URL exactly as it is typed into Claude, path
+      // included: access tokens are bound to it.
+      "MCP_RESOURCE",
+    ],
+  },
+  "observability": {
+    "enabled": true,
+    // The GitHub callback carries a one-time code and a state in its query.
+    "redact_query_string": true,
+    // Off by name rather than by default: the logs are what this connector
+    // keeps, and a later compatibility date is announced to turn traces on
+    // with them (melcloud-mcp's record of the deployment).
+    "traces": { "enabled": false },
+  },
+  "dev": { "port": 8789 },
+  // `npm run dev` runs this environment. Once `secrets` is defined,
+  // wrangler hands a local Worker the names it declares and no other.
+  // Nothing of it is deployed, and the store is local. The gateway is not:
+  // a VPC Service has no local stand-in, so a local Worker reads the real
+  // gateway through the deployer's Cloudflare account.
+  "env": {
+    "dev": {
+      "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+      "vpc_services": [
+        {
+          "binding": "GATEWAY",
+          "service_id": "00000000-0000-0000-0000-000000000000",
+          "remote": true,
+        },
+      ],
+      "secrets": {
+        "required": [
+          "ALLOWED_GITHUB_USER_ID",
+          "GATEWAY_TOKEN",
+          "GITHUB_CLIENT_ID",
+          "GITHUB_CLIENT_SECRET",
+          "MCP_RESOURCE",
+        ],
+      },
+    },
+  },
+}
