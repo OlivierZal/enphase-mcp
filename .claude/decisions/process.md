@@ -35,9 +35,11 @@ built or why (the family's rule, the sibling's record): the reasons are
 from Cloudflare's documentation and from the sibling's, and were never
 run (`deployment.md`).
 
-Its badges are the sibling's two rows. Two of them have nothing behind
-them yet (2026-12-28): CodeQL's default setup and the SonarCloud project
-are the owner's to turn on.
+Its badges are the sibling's two rows. CodeQL's has nothing behind it
+yet: its default setup, read as not configured on 2026-12-28, is the
+owner's to turn on. The SonarCloud project exists since that day
+(`tooling.md`): what its two badges show before a run on `main` has sent
+an analysis was not looked at.
 
 **What is kept out of a public repository.** The connector was built on
 the owner's system, and the repository is public. The records hold what
@@ -59,9 +61,10 @@ auto-merge, the head branch kept on merge, no ruleset. Secret scanning
 and its push protection were on. The siblings' settings (the sibling's
 record lists them: squash alone, the `Protect main` ruleset and its
 seven required checks, CodeQL's default setup, Copilot's review) are the
-owner's to apply, with the three secrets `tooling.md` names. Until then
-`ci / Sonar` fails for want of its token, and nothing but the rule keeps
-a push from `main`.
+owner's to apply. The three secrets `tooling.md` names came first, set
+by the owner that day; read again after them, the settings above had
+not moved. Until they do, nothing but the rule keeps a push from `main`,
+or a merge from being something other than a squash.
 
 **No version is cut, and `0.1.0` is a constant.** The sibling's reasons
 hold here whole (its record, 2026-12-23): what leaves this repository is

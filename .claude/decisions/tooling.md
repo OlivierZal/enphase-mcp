@@ -82,7 +82,9 @@ could not read GitHub Packages. `@olivierzal/configs` 11.0.0 was built
 there from its repository at that tag and installed from the tarball,
 the lock left as the sibling's: it names the registry's address and
 digest, not that tarball. So the first install from the registry itself
-is the CI's.
+was the CI's, and it passed (2026-12-28): the first run of `ci / Check`
+found no cache to restore and installed the tree with the token GitHub
+gives the workflow, under `packages: read`.
 
 ## Workflows and secrets
 
@@ -94,21 +96,29 @@ lane. `sonar-project.properties` names the project
 `sonar.coverage.exclusions` for the reason `vitest.config.ts` leaves it
 out of `coverage.include`.
 
-Nothing that hangs on the owner is set for this repository yet
-(2026-12-28):
+Three things hang on the owner. Pull request #1 opened without them and
+its first run showed what each costs; the owner set them the same day
+(2026-12-28), and the same commit was run again.
 
 - `SONAR_TOKEN` and the SonarCloud project. By the family's design, read
   in `reusable-ci.yml` at 11.0.0, the properties file and the token hold
-  together: with the file and no token, `ci / Sonar` fails. It will,
-  until the project exists (imported from GitHub, its automatic analysis
-  turned off) and the token is set.
-- `CLAUDE_CODE_OAUTH_TOKEN`, for the three Claude workflows.
+  together: with the file and no token, `ci / Sonar` failed. With both,
+  the scan of `ci / Test (Node 22)` went and the gate held on the pull
+  request: `new_violations=0`, `new_duplicated_lines_density=0.0`,
+  `new_coverage=100.0`, `new_security_hotspots_reviewed=100.0`. The
+  analysis SonarCloud runs by itself on an imported project answered
+  neutral on `main`, a README alone that day, and was cancelled eighteen
+  seconds in on the pull request.
+- `CLAUDE_CODE_OAUTH_TOKEN`, for the three Claude workflows. Without it
+  `review / Review` failed; with it the review ran, and found nothing.
 - `MY_GITHUB_PERSONAL_TOKEN`, the Dependabot secret
   `.github/dependabot.yml` names: without it, its npm updates cannot
   resolve the tree (the sibling's record).
 
 ## Not verified yet
 
-- Whether the token GitHub gives this repository's workflows may read
-  `@olivierzal/configs` from GitHub Packages, which the CI's install
-  needs. The first run says.
+- `MY_GITHUB_PERSONAL_TOKEN` at work. It is set by the owner's word
+  (2026-12-28): a repository's secrets could not be listed from where
+  this was written, and no Dependabot run has used it yet.
+- The SonarCloud project's own settings, its automatic analysis among
+  them: they were not read. What is known is above, as GitHub shows it.
