@@ -47,6 +47,9 @@ is not verified yet.
   status or by the fields that were missed. Never by a value.
 - A request the call's signal ended is told apart from one that failed on
   its way.
+- The five are named again where they are read first: in the server's
+  `instructions` (`tools.md`) and in the README. A way added to
+  `failures.ts` is added to both.
 
 ## The token
 

@@ -54,10 +54,18 @@ a test red.
 
 **The server says once what it is over.** What a client is told when it
 initializes (`instructions`) holds what the tool's description cannot:
-what the connector reads, the units, that it changes nothing, and that a
-gateway that cannot be read is out of reach or waits for a token, never
-gone. It names each tool, and the suite holds that it does. A widget
-calls the tool itself and reads none of it.
+what the connector reads, the units, that it changes nothing, and how a
+call fails without the system being gone. It names each tool, and the
+suite holds that it does. A widget calls the tool itself and reads none
+of it.
+
+As first written, its sentence on failures named two of them, a gateway
+out of reach and a token to renew, as if they were all: a client was
+told nothing of figures that stand still, nor of an answer that cannot
+be read. The review of pull request #1 found it (2026-12-28). The
+sentence now names the five ways of `failures.ts` and the connector's
+own fault, and the README's list, which had four, names the five. No
+test holds either list whole: they are prose, and a rule keeps them.
 
 **Both hints are stated.** A tool with no hint is taken to write, to
 destroy and not to bear a repeat (the protocol's defaults), and an iPhone

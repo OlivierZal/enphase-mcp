@@ -22,7 +22,7 @@ const INSTRUCTIONS = [
   'get_live_status is its one tool and takes no input: it answers what the system does at the moment of the call.',
   'Powers are in watts and energy is in watt-hours.',
   'It changes nothing on the system.',
-  'When the gateway cannot be read, the tool says why: out of reach for now, or a token its owner has to renew. Neither means the system is gone.',
+  "When a read fails, the tool gives no figure and says why: the gateway is out of reach or too slow for now, its figures stand still, it refused a token that the connector's owner has to replace, it gave an answer the connector cannot read, or the connector itself failed. None of these means the system is gone.",
 ].join(' ')
 
 const WATTS = 'in watts'

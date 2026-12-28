@@ -187,8 +187,9 @@ asks again each time an app signs in.
   connector with `npx wrangler secret put GATEWAY_TOKEN --env=""`.
 - When the gateway cannot be read, the tool says why and gives no figure:
   the tunnel or the gateway is out of reach, the gateway did not answer in
-  time, its figures stand still, or it refused the token. None of these
-  means the system is gone.
+  time, its figures stand still, it refused the token, or it gave an
+  answer the connector cannot read. None of these means the system is
+  gone.
 - An answer takes a little over a second: the gateway is read twice, a
   second apart, and the connector only tells figures the gateway is
   renewing.

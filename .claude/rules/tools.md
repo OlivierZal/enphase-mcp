@@ -23,8 +23,9 @@ The record is `.claude/decisions/tools.md`.
 - The answer is an open object (`z.looseObject`) at every level, since the
   first deployment: a client may check an answer against the schema it
   listed before the last one. A figure added later is a new field.
-- `instructions` holds what no tool's description can say, and names every
-  tool.
+- `instructions` holds what no tool's description can say. It names every
+  tool, and every way a call fails: the five of the gateway, and the
+  connector's own fault.
 - The two hints that bear on a read are stated: `readOnlyHint` and
   `openWorldHint`. A tool with no hint is taken to write.
 - A call ends within twelve seconds: a widget gives a connector fifteen.

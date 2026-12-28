@@ -123,6 +123,11 @@ change. An answer that cannot be read is named by its address, then its
 status or the fields it missed, never by a value: the suite holds that no
 failure carries the token, with all that was thrown under it.
 
+The five are named in two more places, where they are read first: the
+server's `instructions` and the README. Each left some out until the
+review of pull request #1 (2026-12-28, `tools.md`): a rule now ties the
+two lists to `failures.ts`.
+
 ## Not verified yet
 
 - The gateway through the tunnel: nothing was read that way.
