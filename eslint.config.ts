@@ -3,8 +3,11 @@ import { type Config, defineConfig } from 'eslint/config'
 
 const config: Config[] = defineConfig([
   // `.wrangler/` holds the local runtime's state; the Worker's
-  // environment types are generated (`npm run generate`).
-  { ignores: ['.wrangler/', 'coverage/', 'worker-configuration.d.ts'] },
+  // environment types are generated (`npm run generate`); `local/` is
+  // the owner's own, which git ignores too.
+  {
+    ignores: ['.wrangler/', 'coverage/', 'local/', 'worker-configuration.d.ts'],
+  },
   ...library({
     // The Workers runtime loads the module `wrangler.jsonc` names as
     // `main` by its path.

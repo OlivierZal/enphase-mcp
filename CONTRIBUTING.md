@@ -69,7 +69,9 @@ fix with the test that fails without it.
 
 A fixture is made up. What a real gateway answers names every device of
 a home by its serial number: none of it is copied into a test, an issue
-or a pull request.
+or a pull request. What you keep of your own gateway lives in `local/`:
+git, the lint and the formatter skip that folder, and nothing in it is
+committed.
 
 ## Pull requests
 
