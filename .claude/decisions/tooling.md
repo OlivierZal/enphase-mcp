@@ -65,11 +65,13 @@ The family's scripts apply as they are, and pass (2026-12-28):
 
 The family's `library` preset, prettier config, `tsconfig/library` base
 and `coverageDefaults`, at the sibling's exact pin (11.0.0). The
-overlays are the sibling's, less one. Re-count this ledger whenever
-`eslint.config.ts` changes.
+overlays are the sibling's, less one, and the `ignores` are the
+sibling's, plus one. Re-count this ledger whenever `eslint.config.ts`
+changes.
 
-- `ignores`: wrangler's state, the coverage report, the generated types
-  and, since 2026-12-31, the owner's `local/` (above).
+- `ignores`: the sibling's three, read again in its `eslint.config.ts`
+  on 2026-12-31 (wrangler's state, the coverage report, the generated
+  types), and the owner's `local/` (above).
 - `entryPointFiles: ['src/index.ts']`: the runtime loads it by its path.
 - Two `wireNamingEntries` on four `wireNamingFiles`: the Worker's
   environment names (UPPER_SNAKE, as wrangler and the OAuth provider
