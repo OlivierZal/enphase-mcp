@@ -24,6 +24,8 @@ The record is `.claude/decisions/tooling.md`.
 - The lint is the family's `library` preset with the overlays the record
   counts. Count them again when `eslint.config.ts` changes.
 - The runtime dependencies are exact pins.
+- `.nvmrc` is the Node to develop on, `26`, decided in configs for the
+  family.
 - No reference site: a Worker exports its handler alone. What documents the
   connector is what a client lists, and the README.
 - The workflows are stubs over configs' reusables. The npm pin and every

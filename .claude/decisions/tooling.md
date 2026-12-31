@@ -19,6 +19,12 @@ Identical files, compared that day: `tsconfig.json`,
 The manifest keeps the sibling's scripts, development dependencies and
 engines.
 
+`.nvmrc` moved from 22.23.0 to 26 on 2026-12-31, here as in the sibling: it
+is the Node to develop on, decided in configs, whose record on
+dependencies has the reasons. Measured here that day: the full suite is
+green on 26.15.1, and the bundle of `npm run deploy -- --dry-run` is the
+same to the byte on 22.24.0 and on 26.15.1.
+
 ## Commands
 
 The sibling's, one for one: `CLAUDE.md` lists them. What they do differs
