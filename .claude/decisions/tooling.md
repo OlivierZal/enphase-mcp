@@ -25,6 +25,24 @@ dependencies has the reasons. Measured here that day: the full suite is
 green on 26.15.1, and the bundle of `npm run deploy -- --dry-run` is the
 same to the byte on 22.24.0 and on 26.15.1.
 
+## The owner's folder
+
+`.gitignore` took an entry of its own on 2026-12-31, `/local/`, and
+`eslint.config.ts` the same folder in its `ignores`. It is where what
+`CLAUDE.md` keeps on the owner's machine lives: an investigation against
+a real gateway, what it signs in with and what it was answered. The entry
+is about Enphase, so it was made here and not in the sibling first.
+
+Measured that day on Node 22.24.0, with three made-up files in `local/`:
+a module that fails the lint, the formatter and the compiler, a `.env`
+and a token file. `git status` shows nothing of the folder, and
+`git check-ignore -v` names the entry for each of the three. `typecheck`,
+`lint`, `format`, `test` and `test:coverage` pass. Without the two
+entries, ESLint refuses the module (its project service does not find
+it) and prettier reports it. Prettier needs no entry of its own: it skips
+what `.gitignore` names. The compiler needs none: `tsconfig.json`
+includes by name, and `local/` is not among the names.
+
 ## Commands
 
 The sibling's, one for one: `CLAUDE.md` lists them. What they do differs
@@ -47,9 +65,13 @@ The family's scripts apply as they are, and pass (2026-12-28):
 
 The family's `library` preset, prettier config, `tsconfig/library` base
 and `coverageDefaults`, at the sibling's exact pin (11.0.0). The
-overlays are the sibling's, less one. Re-count this ledger whenever
-`eslint.config.ts` changes.
+overlays are the sibling's, less one, and the `ignores` are the
+sibling's, plus one. Re-count this ledger whenever `eslint.config.ts`
+changes.
 
+- `ignores`: the sibling's three, read again in its `eslint.config.ts`
+  on 2026-12-31 (wrangler's state, the coverage report, the generated
+  types), and the owner's `local/` (above).
 - `entryPointFiles: ['src/index.ts']`: the runtime loads it by its path.
 - Two `wireNamingEntries` on four `wireNamingFiles`: the Worker's
   environment names (UPPER_SNAKE, as wrangler and the OAuth provider

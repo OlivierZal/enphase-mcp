@@ -3,6 +3,7 @@ paths:
   - '/package.json'
   - '/package-lock.json'
   - '/.nvmrc'
+  - '/.gitignore'
   - '/tsconfig*.json'
   - '/eslint.config.ts'
   - 'src/main-module.d.ts'
@@ -26,6 +27,10 @@ The record is `.claude/decisions/tooling.md`.
 - The runtime dependencies are exact pins.
 - `.nvmrc` is the Node to develop on, `26`, decided in configs for the
   family.
+- `local/` is the owner's own: an investigation against a real gateway,
+  what it signs in with and what it was answered. Git, the lint and the
+  formatter skip it, the compiler never includes it, and nothing tracked
+  reads it.
 - No reference site: a Worker exports its handler alone. What documents the
   connector is what a client lists, and the README.
 - The workflows are stubs over configs' reusables. The npm pin and every
