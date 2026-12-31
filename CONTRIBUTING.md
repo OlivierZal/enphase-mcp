@@ -57,8 +57,9 @@ Unlike the checks, it is not local to the end. The gateway has no local
 stand-in: a local Worker reads a real one, through the service whose id
 `wrangler.jsonc` holds and the Cloudflare account wrangler is signed in
 to. So it takes the tunnel and the service of a deployment (steps 3 and 4
-of the README) and that gateway's token in `.dev.vars`. This has not
-been tried yet.
+of the README), that service's id written over the owner's in the `dev`
+environment and kept out of a commit, and that gateway's token in
+`.dev.vars`. This has not been tried yet.
 
 ## Coverage
 

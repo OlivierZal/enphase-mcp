@@ -88,8 +88,9 @@ name there.
 
    The gateway signs its own certificate, which nobody can check: the last
    option says so. The command prints the id of the service it created.
-   Write that id into `wrangler.jsonc`, in place of the zeros of the two
-   `service_id` lines. It is no secret.
+   Write that id into `wrangler.jsonc`, over the one on its two
+   `service_id` lines: the id that ships there is the repository owner's,
+   and opens nothing outside their account. Yours is no secret either.
 
 5. Create a GitHub OAuth app (GitHub, **Settings**, **Developer
    settings**, **OAuth Apps**, **New OAuth App**):

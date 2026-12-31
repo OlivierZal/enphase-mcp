@@ -17,7 +17,9 @@ it lists what the first deployment has to verify.
   by id alone. The id is no secret. Everything else a deployment sets is a
   secret.
 - The service id stands in both `vpc_services`, the deployment's and the
-  one of `env.dev`.
+  one of `env.dev`. On `main` it is the owner's own, not a placeholder: it
+  is there so that a build from `main` can bind their gateway. A copy
+  writes its own over it.
 - A required secret stands in both lists, `secrets.required` and the one of
   `env.dev`. wrangler hands a local Worker the names of that second list
   and no other, and refuses to deploy while one of the first is missing.

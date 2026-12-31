@@ -29,14 +29,15 @@
   // Tunnel: the VPC Service the deployer creates for it. Its id is the one
   // value of this file a deployment sets, here and in `env.dev`: Cloudflare
   // takes a service by its id alone. It is no secret: it opens nothing
-  // outside the account it belongs to. The zeros shipped here name no
-  // service. `remote` says what is true of this binding anywhere: it has
-  // no local stand-in, and a Worker run on a machine reaches the real
-  // service.
+  // outside the account it belongs to. The one written here is the
+  // repository owner's, so that a build from `main` can bind their
+  // gateway: whoever deploys a copy writes their own over it. `remote`
+  // says what is true of this binding anywhere: it has no local stand-in,
+  // and a Worker run on a machine reaches the real service.
   "vpc_services": [
     {
       "binding": "GATEWAY",
-      "service_id": "00000000-0000-0000-0000-000000000000",
+      "service_id": "01a2cc3b-9e1a-70f2-9a9f-5f63bcf5f4b4",
       "remote": true,
     },
   ],
@@ -80,7 +81,7 @@
       "vpc_services": [
         {
           "binding": "GATEWAY",
-          "service_id": "00000000-0000-0000-0000-000000000000",
+          "service_id": "01a2cc3b-9e1a-70f2-9a9f-5f63bcf5f4b4",
           "remote": true,
         },
       ],

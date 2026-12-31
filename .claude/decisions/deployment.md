@@ -70,12 +70,23 @@ whole. Cloudflare binds a VPC Service by its id: the schema of wrangler
 `remote`), the id required, and no reference by a name or through a
 secret. So the id stands in the file, twice, for the deployment and for
 `env.dev`. It is no secret: it names a service of
-one account, and binding it takes a role on that account. The file ships
-zeros in its place, which name no service; who deploys writes their own.
-Whether the owner's id is committed to `main` is the owner's call, not
-made yet (2026-12-28). Committed, a build from `main` binds their
-gateway, as the sibling's builds do, and a copy of the repository has
-one value to change. Left as zeros, nothing builds from `main`.
+one account, and binding it takes a role on that account. Until
+2026-12-31 the file shipped zeros in its place, which name no service,
+and whether the owner's id went to `main` was the owner's call, left
+open on 2026-12-28.
+
+**The owner's id is on `main` (2026-12-31).** The owner created their
+service that day and made the call: its id is committed, in both places,
+and Cloudflare is to build the connector from `main`, as it builds the
+sibling (read on the owner's account that day: a build on `main`, by
+`npm run deploy`). Left as zeros, nothing builds from `main`: every
+deployment is made by hand, from a file that differs from the branch.
+Who deploys a copy writes their own id over the owner's, which names a
+service of the owner's account and opens nothing in another: one value
+to change, as before. The id of the store stays out of the file (the
+rule on the store). Connecting the build is the owner's step in the
+dashboard, the README's optional section: from then on a merge to `main`
+goes live, the Dependabot lane's included.
 
 **Signing in to deploy.** `wrangler login` asks for `connectivity:admin`
 among its default scopes (read in the bundle of 4.173.1): a deployer
@@ -139,7 +150,8 @@ What the first deployment has to settle, the owner's:
   machine that is.
 - The gateway answering a request made under the name `envoy.local`, from
   the tunnel's machine.
-- What a deploy answers to the zeros of `service_id`.
+- What a deploy answers to a `service_id` that is not the deployer's: the
+  zeros the file shipped until 2026-12-31, the owner's id since.
 - A build by Cloudflare binding the service, its token given the
   permission.
 - What the binding throws when the tunnel is down, and when the gateway
